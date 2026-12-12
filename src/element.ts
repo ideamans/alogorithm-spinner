@@ -1,8 +1,8 @@
-// <facet-blob> カスタム要素。どのフレームワークでも、素の HTML でも使える
-import { DEFAULTS, FacetBlobOptions, Shape } from './core.js'
-import { createPlayer, FacetBlobPlayer } from './player.js'
+// <alogorithm-spinner> カスタム要素。どのフレームワークでも、素の HTML でも使える
+import { DEFAULTS, AlogorithmSpinnerOptions, Shape } from './core.js'
+import { createPlayer, AlogorithmSpinnerPlayer } from './player.js'
 
-type Key = keyof FacetBlobOptions
+type Key = keyof AlogorithmSpinnerOptions
 
 /** 属性名（kebab-case）→ オプション名 */
 export const ATTRIBUTES: Record<string, Key> = {
@@ -27,7 +27,7 @@ export const ATTRIBUTES: Record<string, Key> = {
   gloss: 'gloss',
 }
 
-function parse(key: Key, value: string | null): FacetBlobOptions[Key] {
+function parse(key: Key, value: string | null): AlogorithmSpinnerOptions[Key] {
   const def = DEFAULTS[key]
   if (value === null) return def
   if (typeof def === 'number') {
@@ -41,13 +41,13 @@ function parse(key: Key, value: string | null): FacetBlobOptions[Key] {
 const BaseElement: typeof HTMLElement =
   typeof HTMLElement !== 'undefined' ? HTMLElement : (class {} as unknown as typeof HTMLElement)
 
-export class FacetBlobElement extends BaseElement {
+export class AlogorithmSpinnerElement extends BaseElement {
   static get observedAttributes() {
     return [...Object.keys(ATTRIBUTES), 'size', 'paused', 'label']
   }
 
   #canvas: HTMLCanvasElement
-  #player?: FacetBlobPlayer
+  #player?: AlogorithmSpinnerPlayer
   #ro?: ResizeObserver
 
   constructor() {
@@ -61,8 +61,8 @@ export class FacetBlobElement extends BaseElement {
     this.#canvas = root.querySelector('canvas')!
   }
 
-  #options(): Partial<FacetBlobOptions> {
-    const o: Partial<FacetBlobOptions> = {}
+  #options(): Partial<AlogorithmSpinnerOptions> {
+    const o: Partial<AlogorithmSpinnerOptions> = {}
     for (const [attr, key] of Object.entries(ATTRIBUTES)) (o as Record<string, unknown>)[key] = parse(key, this.getAttribute(attr))
     return o
   }
@@ -120,13 +120,13 @@ export class FacetBlobElement extends BaseElement {
 }
 
 /** カスタム要素を登録する（同じ名前が登録済みなら何もしない） */
-export function defineFacetBlob(tagName = 'facet-blob') {
+export function defineAlogorithmSpinner(tagName = 'alogorithm-spinner') {
   if (typeof customElements === 'undefined') return
-  if (!customElements.get(tagName)) customElements.define(tagName, class extends FacetBlobElement {})
+  if (!customElements.get(tagName)) customElements.define(tagName, class extends AlogorithmSpinnerElement {})
 }
 
 declare global {
   interface HTMLElementTagNameMap {
-    'facet-blob': FacetBlobElement
+    'alogorithm-spinner': AlogorithmSpinnerElement
   }
 }

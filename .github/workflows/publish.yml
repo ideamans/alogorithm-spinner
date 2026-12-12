@@ -1,8 +1,8 @@
-# @ideamans/facet-blob の npm への公開（Trusted Publishing。@ideamans/blog-theme の publish.yml と同じ作り）
+# @ideamans/alogorithm-spinner の npm への公開（Trusted Publishing。@ideamans/blog-theme の publish.yml と同じ作り）
 #
 # `v*` のタグを push すると、テストとビルドのあと npm に公開する。認証は GitHub Actions の OIDC で、
 # NPM_TOKEN などのシークレットは使わない。npmjs.com で、このリポジトリのこのファイルを Trusted Publisher に登録してある前提:
-#   npm trust github @ideamans/facet-blob --file publish.yml --repo ideamans/facet-blob --allow-publish -y
+#   npm trust github @ideamans/alogorithm-spinner --file publish.yml --repo ideamans/alogorithm-spinner --allow-publish -y
 # 登録には、パッケージが npm に1度公開されている必要がある（初回の 0.1.0 だけは手元から npm publish する）。
 # 登録が無いと Publish は ENEEDAUTH で落ちる。成功しても latest に出るまで数分かかる。
 #

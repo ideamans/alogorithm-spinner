@@ -1,8 +1,8 @@
-# facet-blob
+# alogorithm-spinner
 
-A loading / "thinking" indicator in one tag. A faceted blob, shaded like a sphere, whose points, outline and colors keep moving.
+A loading / "thinking" indicator in one tag. A faceted blob, shaded like a sphere, whose points, outline and colors keep moving. It is the animated form of the ideaman's logo mark, which [alogorithm2](https://github.com/ideamans/alogorithm2) generates.
 
-`<facet-blob>` is a custom element with no dependencies (Canvas 2D, about 6 KB gzipped). It works in plain HTML, in static (MPA) sites and in any framework.
+`<alogorithm-spinner>` is a custom element with no dependencies (Canvas 2D, about 6 KB gzipped). It works in plain HTML, in static (MPA) sites and in any framework.
 
 ローディングや AI の回答中に出す、動き続けるインジケーターです。日本語の説明は[下](#日本語)にあります。
 
@@ -11,35 +11,35 @@ A loading / "thinking" indicator in one tag. A faceted blob, shaded like a spher
 Script tag, no build step:
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@ideamans/facet-blob" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@ideamans/alogorithm-spinner" defer></script>
 
-<facet-blob size="24"></facet-blob>
+<alogorithm-spinner size="24"></alogorithm-spinner>
 ```
 
 With a bundler:
 
 ```bash
-npm install @ideamans/facet-blob
+npm install @ideamans/alogorithm-spinner
 ```
 
 ```js
-import '@ideamans/facet-blob' // registers <facet-blob>
+import '@ideamans/alogorithm-spinner' // registers <alogorithm-spinner>
 ```
 
 ## Examples
 
 ```html
 <!-- next to text: without size it is 1.5em, so it follows the font size -->
-<p><facet-blob></facet-blob> Generating an answer…</p>
+<p><alogorithm-spinner></alogorithm-spinner> Generating an answer…</p>
 
 <!-- your brand colors -->
-<facet-blob size="32" palette="#ff3d6e,#ffd21f,#25b8f0"></facet-blob>
+<alogorithm-spinner size="32" palette="#ff3d6e,#ffd21f,#25b8f0"></alogorithm-spinner>
 
 <!-- a different shape for each seed -->
-<facet-blob size="48" seed="thinking"></facet-blob>
+<alogorithm-spinner size="48" seed="thinking"></alogorithm-spinner>
 
 <!-- light from the upper right, slowly orbiting -->
-<facet-blob size="64" light-angle="45" light-spin="30"></facet-blob>
+<alogorithm-spinner size="64" light-angle="45" light-spin="30"></alogorithm-spinner>
 ```
 
 Show it while waiting and remove it (or set `hidden`) when done.
@@ -87,7 +87,7 @@ It draws one still frame under `prefers-reduced-motion: reduce`. It skips elemen
 ## JavaScript API
 
 ```js
-import { createPlayer } from '@ideamans/facet-blob/core' // no side effects
+import { createPlayer } from '@ideamans/alogorithm-spinner/core' // no side effects
 
 const player = createPlayer(document.querySelector('canvas'), { seed: 'ai', palette: 'Vivid' })
 player.update({ speed: 1.2 })
@@ -96,7 +96,7 @@ player.pause()
 player.destroy()
 ```
 
-`defineFacetBlob('my-tag')` registers the element under another name. `createModel` and `drawFrame` draw a single frame onto any 2D context.
+`defineAlogorithmSpinner('my-tag')` registers the element under another name. `createModel` and `drawFrame` draw a single frame onto any 2D context.
 
 ## Development
 
@@ -114,8 +114,8 @@ python3 -m http.server 8771   # http://127.0.0.1:8771/demo/ (playground)
 [アイデアマンズのロゴ（alogorithm2）](https://github.com/ideamans/alogorithm2)の作り方（三角格子とblob）を、動くインジケーターにしたものです。ローディングや AI の回答中の表示に使います。
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@ideamans/facet-blob" defer></script>
-<facet-blob size="24"></facet-blob>
+<script src="https://cdn.jsdelivr.net/npm/@ideamans/alogorithm-spinner" defer></script>
+<alogorithm-spinner size="24"></alogorithm-spinner>
 ```
 
 - `size` を付けなければ `1.5em` で、周りの文字の大きさに合わせて表示されます

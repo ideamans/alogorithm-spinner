@@ -1,7 +1,7 @@
 {
-  "name": "@ideamans/facet-blob",
+  "name": "@ideamans/alogorithm-spinner",
   "version": "0.1.0",
-  "description": "A loading / thinking indicator: a faceted, shaded blob whose points, outline and colors keep moving. One <facet-blob> tag, no dependencies.",
+  "description": "A loading / thinking indicator: a faceted, shaded blob whose points, outline and colors keep moving. One <alogorithm-spinner> tag, no dependencies.",
   "keywords": [
     "loading",
     "spinner",
@@ -18,18 +18,18 @@
   ],
   "license": "MIT",
   "author": "ideaman's Inc. (https://www.ideamans.com/)",
-  "homepage": "https://github.com/ideamans/facet-blob#readme",
+  "homepage": "https://github.com/ideamans/alogorithm-spinner#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ideamans/facet-blob.git"
+    "url": "git+https://github.com/ideamans/alogorithm-spinner.git"
   },
-  "bugs": "https://github.com/ideamans/facet-blob/issues",
+  "bugs": "https://github.com/ideamans/alogorithm-spinner/issues",
   "type": "module",
   "main": "./dist/index.js",
   "module": "./dist/index.js",
   "types": "./dist/types/index.d.ts",
-  "unpkg": "./dist/facet-blob.min.js",
-  "jsdelivr": "./dist/facet-blob.min.js",
+  "unpkg": "./dist/alogorithm-spinner.min.js",
+  "jsdelivr": "./dist/alogorithm-spinner.min.js",
   "exports": {
     ".": {
       "types": "./dist/types/index.d.ts",
@@ -39,13 +39,13 @@
       "types": "./dist/types/core-entry.d.ts",
       "default": "./dist/core.js"
     },
-    "./facet-blob.min.js": "./dist/facet-blob.min.js",
+    "./alogorithm-spinner.min.js": "./dist/alogorithm-spinner.min.js",
     "./llms.txt": "./llms.txt",
     "./package.json": "./package.json"
   },
   "sideEffects": [
     "./dist/index.js",
-    "./dist/facet-blob.min.js"
+    "./dist/alogorithm-spinner.min.js"
   ],
   "files": [
     "dist",
@@ -54,7 +54,7 @@
     "LICENSE"
   ],
   "scripts": {
-    "build": "rm -rf dist && bun build src/index.ts --format esm --outfile dist/index.js && bun build src/core-entry.ts --format esm --outfile dist/core.js && bun build src/index.ts --format iife --minify --outfile dist/facet-blob.min.js && tsc -p tsconfig.json",
+    "build": "rm -rf dist && bun build src/index.ts --format esm --outfile dist/index.js && bun build src/core-entry.ts --format esm --outfile dist/core.js && bun build src/index.ts --format iife --minify --outfile dist/alogorithm-spinner.min.js && tsc -p tsconfig.json",
     "test": "bun test",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "dev": "bun run build && bunx serve -l 8771 .",

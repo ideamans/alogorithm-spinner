@@ -1,9 +1,9 @@
-// facet-blob の本体：モデル（初回に1回だけ作って固定）と描画（毎フレーム点と塗りだけ動かす）
+// alogorithm-spinner の本体：モデル（初回に1回だけ作って固定）と描画（毎フレーム点と塗りだけ動かす）
 // DOM に依存しない。CanvasRenderingContext2D さえあれば描ける
 
 export type Shape = 'blob' | 'circle' | 'square'
 
-export interface FacetBlobOptions {
+export interface AlogorithmSpinnerOptions {
   /** パターンを決める文字列。同じ seed なら同じ形・同じ配色 */
   seed: string
   /** 'auto'（seed から選ぶ）・パレット名・'#rrggbb' のカンマ区切り */
@@ -43,7 +43,7 @@ export interface FacetBlobOptions {
   gloss: number
 }
 
-export const DEFAULTS: FacetBlobOptions = {
+export const DEFAULTS: AlogorithmSpinnerOptions = {
   seed: 'alogorithm2',
   palette: 'auto',
   shape: 'blob',
@@ -251,7 +251,7 @@ const MAX_FIELD_GRAD = 0.75
 const JITTER_RATIO = 0.12
 const MAX_JITTER_RATIO = 0.15
 
-export function createModel(o: Pick<FacetBlobOptions, (typeof MODEL_KEYS)[number]>): Model {
+export function createModel(o: Pick<AlogorithmSpinnerOptions, (typeof MODEL_KEYS)[number]>): Model {
   const fullSeed = "ideaman's " + o.seed // alogorithm2 と同じ接頭辞（blob の形が同じ seed のロゴと一致する）
   const rand = seededRandom(fullSeed + '#grid')
   const motion = seededRandom(fullSeed + '#motion')
@@ -337,7 +337,7 @@ export function createModel(o: Pick<FacetBlobOptions, (typeof MODEL_KEYS)[number
 // ---------------------------------------------------------------- 描画 --
 const wave = (s: number) => 0.5 - 0.5 * Math.cos(Math.PI * s) // 周期2の滑らかな往復
 
-function blobPath(ctx: CanvasRenderingContext2D, m: Model, o: FacetBlobOptions, t: number, S: number) {
+function blobPath(ctx: CanvasRenderingContext2D, m: Model, o: AlogorithmSpinnerOptions, t: number, S: number) {
   const n = m.blob.length
   const amp = (0.5 - m.blobMin) * o.blobAmp
   const pts = m.blob.map((b, i) => {
@@ -382,7 +382,7 @@ function roundRectPath(ctx: CanvasRenderingContext2D, S: number, r: number) {
   ctx.closePath()
 }
 
-function edgeRadius(m: Model, o: FacetBlobOptions, dx: number, dy: number): number {
+function edgeRadius(m: Model, o: AlogorithmSpinnerOptions, dx: number, dy: number): number {
   if (o.shape === 'circle') return 0.5
   if (o.shape === 'square') return ((0.5 / Math.max(Math.abs(dx), Math.abs(dy), 1e-6)) * Math.hypot(dx, dy)) * 0.97
   const n = m.curR.length
@@ -400,7 +400,7 @@ function edgeRadius(m: Model, o: FacetBlobOptions, dx: number, dy: number): numb
  * @param lightT 光源の自動回転に使う実時間（秒）
  * @param S      キャンバスの一辺（デバイスピクセル）
  */
-export function drawFrame(ctx: CanvasRenderingContext2D, m: Model, o: FacetBlobOptions, t: number, lightT: number, S: number) {
+export function drawFrame(ctx: CanvasRenderingContext2D, m: Model, o: AlogorithmSpinnerOptions, t: number, lightT: number, S: number) {
   ctx.clearRect(0, 0, S, S)
   ctx.save()
   if (o.shape === 'circle') {

@@ -1,11 +1,11 @@
-# CLAUDE.md - facet-blob
+# CLAUDE.md - alogorithm-spinner
 
-ローディング・AI の回答中に出す `<facet-blob>`（公開 npm `@ideamans/facet-blob`）。alogorithm2 のロゴの作り方（Trianglify 風の三角格子＋ blobs の輪郭）を、動き続けるインジケーターにしたもの。依存なし。
+ローディング・AI の回答中に出す `<alogorithm-spinner>`（公開 npm `@ideamans/alogorithm-spinner`）。alogorithm2 のロゴの作り方（Trianglify 風の三角格子＋ blobs の輪郭）を、動き続けるインジケーターにしたもの。依存なし。
 
 - `src/core.ts` モデル（初回に1回だけ作って固定）と1フレームの描画。DOM に依存しない
 - `src/player.ts` キャンバスに貼って動かす。全インスタンスで rAF 1本・画面外は描かない・reduced motion で静止
 - `src/element.ts` カスタム要素。属性名（kebab-case）とオプション名の対応は `ATTRIBUTES`
-- `demo/index.html` プレイグラウンド（`dist/facet-blob.min.js` を読む。先に `bun run build`）
+- `demo/index.html` プレイグラウンド（`dist/alogorithm-spinner.min.js` を読む。先に `bun run build`）
 
 ## 決まり
 

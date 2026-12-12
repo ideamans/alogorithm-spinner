@@ -1,16 +1,16 @@
 // キャンバスに貼り付けて動かし続けるプレーヤー。全インスタンスで requestAnimationFrame を1本だけ回す
-import { createModel, DEFAULTS, drawFrame, FacetBlobOptions, Model, MODEL_KEYS } from './core.js'
+import { createModel, DEFAULTS, drawFrame, AlogorithmSpinnerOptions, Model, MODEL_KEYS } from './core.js'
 
-export interface FacetBlobPlayer {
+export interface AlogorithmSpinnerPlayer {
   /** オプションを変える。形に関わるもの（seed・palette など）を変えたときだけモデルを作り直す */
-  update(options: Partial<FacetBlobOptions>): void
+  update(options: Partial<AlogorithmSpinnerOptions>): void
   /** キャンバスの表示サイズが変わったときに呼ぶ（CSS ピクセル） */
   resize(cssSize: number): void
   pause(): void
   play(): void
   /** ループから外す */
   destroy(): void
-  readonly options: FacetBlobOptions
+  readonly options: AlogorithmSpinnerOptions
   readonly paletteName: string
 }
 
@@ -45,12 +45,12 @@ export interface PlayerSettings {
 
 export function createPlayer(
   canvas: HTMLCanvasElement,
-  options: Partial<FacetBlobOptions> = {},
+  options: Partial<AlogorithmSpinnerOptions> = {},
   settings: PlayerSettings = {},
-): FacetBlobPlayer {
+): AlogorithmSpinnerPlayer {
   const ctx = canvas.getContext('2d')
-  if (!ctx) throw new Error('facet-blob: 2D canvas is not available')
-  const o: FacetBlobOptions = { ...DEFAULTS, ...options }
+  if (!ctx) throw new Error('alogorithm-spinner: 2D canvas is not available')
+  const o: AlogorithmSpinnerOptions = { ...DEFAULTS, ...options }
   let model: Model = createModel(o)
   let px = 0
   let t = 0
@@ -79,7 +79,7 @@ export function createPlayer(
     io.observe(canvas)
   }
 
-  const player: FacetBlobPlayer = {
+  const player: AlogorithmSpinnerPlayer = {
     get options() {
       return { ...o }
     },

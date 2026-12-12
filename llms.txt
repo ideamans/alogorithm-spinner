@@ -1,11 +1,11 @@
-# @ideamans/facet-blob
+# @ideamans/alogorithm-spinner
 
-> A loading / "thinking" indicator as one custom element, <facet-blob>. A faceted (low-poly, Delaunay) blob with sphere-like shading whose points, outline and colors move continuously. Zero dependencies, Canvas 2D, ~6 KB gzip.
+> A loading / "thinking" indicator as one custom element, <alogorithm-spinner>. A faceted (low-poly, Delaunay) blob with sphere-like shading whose points, outline and colors move continuously. Zero dependencies, Canvas 2D, ~6 KB gzip.
 
 ## Use
 
-- Script tag (any site, no build): `<script src="https://cdn.jsdelivr.net/npm/@ideamans/facet-blob" defer></script>` then `<facet-blob size="24"></facet-blob>`
-- Bundler: `import '@ideamans/facet-blob'` registers the element. `import { createPlayer } from '@ideamans/facet-blob/core'` has no side effects (draw on your own <canvas>).
+- Script tag (any site, no build): `<script src="https://cdn.jsdelivr.net/npm/@ideamans/alogorithm-spinner" defer></script>` then `<alogorithm-spinner size="24"></alogorithm-spinner>`
+- Bundler: `import '@ideamans/alogorithm-spinner'` registers the element. `import { createPlayer } from '@ideamans/alogorithm-spinner/core'` has no side effects (draw on your own <canvas>).
 - Without `size` the element is 1.5em square, so it follows the surrounding font size. Any CSS width/height also works.
 
 ## Attributes (all optional)

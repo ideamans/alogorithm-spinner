@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>facet-blob playground</title>
-<script src="../dist/facet-blob.min.js" defer></script>
+<title>alogorithm-spinner playground</title>
+<script src="../dist/alogorithm-spinner.min.js" defer></script>
 <style>
   :root { --bg: #f6f6f4; --fg: #222; --muted: #777; --card: #fff; --line: #e4e4e0; }
   * { box-sizing: border-box; }
@@ -32,28 +32,28 @@
 </head>
 <body>
 <header>
-  <h1><facet-blob size="28"></facet-blob> facet-blob</h1>
+  <h1><alogorithm-spinner size="28"></alogorithm-spinner> alogorithm-spinner</h1>
   <p>点・blob 曲線・三角格子は最初に1回だけ作って固定し、点の位置と塗りだけを動かし続けるローディング・考え中のインジケーター。</p>
 </header>
 <main>
   <section class="panel controls" id="controls"></section>
   <section class="stage">
     <div class="panel" style="display:flex;gap:32px;align-items:center;flex-wrap:wrap">
-      <facet-blob data-live size="200"></facet-blob>
-      <div class="panel dark" style="padding:16px"><facet-blob data-live size="200"></facet-blob></div>
+      <alogorithm-spinner data-live size="200"></alogorithm-spinner>
+      <div class="panel dark" style="padding:16px"><alogorithm-spinner data-live size="200"></alogorithm-spinner></div>
     </div>
     <div class="panel">
       <h2>大きさ</h2>
       <div class="sizes">
-        <figure><facet-blob data-live size="16"></facet-blob>16</figure>
-        <figure><facet-blob data-live size="20"></facet-blob>20</figure>
-        <figure><facet-blob data-live size="24"></facet-blob>24</figure>
-        <figure><facet-blob data-live size="32"></facet-blob>32</figure>
-        <figure><facet-blob data-live size="48"></facet-blob>48</figure>
-        <figure><facet-blob data-live size="64"></facet-blob>64</figure>
-        <figure><facet-blob data-live size="128"></facet-blob>128</figure>
+        <figure><alogorithm-spinner data-live size="16"></alogorithm-spinner>16</figure>
+        <figure><alogorithm-spinner data-live size="20"></alogorithm-spinner>20</figure>
+        <figure><alogorithm-spinner data-live size="24"></alogorithm-spinner>24</figure>
+        <figure><alogorithm-spinner data-live size="32"></alogorithm-spinner>32</figure>
+        <figure><alogorithm-spinner data-live size="48"></alogorithm-spinner>48</figure>
+        <figure><alogorithm-spinner data-live size="64"></alogorithm-spinner>64</figure>
+        <figure><alogorithm-spinner data-live size="128"></alogorithm-spinner>128</figure>
       </div>
-      <p style="font-size:14px;margin:16px 0 0">文字に合わせる（size を付けないと 1.5em）：<facet-blob data-live></facet-blob> 回答を生成しています</p>
+      <p style="font-size:14px;margin:16px 0 0">文字に合わせる（size を付けないと 1.5em）：<alogorithm-spinner data-live></alogorithm-spinner> 回答を生成しています</p>
     </div>
     <div class="panel">
       <h2>このタグ</h2>
@@ -109,11 +109,11 @@ function apply() {
     const el = document.getElementById('f-' + f[0])
     el.previousElementSibling.querySelector('span').textContent = f[1] === 'text' || f[1] === 'select' ? '' : el.value
   }
-  for (const el of document.querySelectorAll('facet-blob[data-live]'))
+  for (const el of document.querySelectorAll('alogorithm-spinner[data-live]'))
     for (const [k, v] of Object.entries(state)) el.setAttribute(k, v)
   const diff = Object.entries(state).filter(([k, v]) => String(v) !== String(DEF[k])).map(([k, v]) => ` ${k}="${v}"`).join('')
   document.getElementById('code').textContent =
-    `<script src="https://cdn.jsdelivr.net/npm/@ideamans/facet-blob" defer><\/script>\n<facet-blob size="32"${diff}></facet-blob>`
+    `<script src="https://cdn.jsdelivr.net/npm/@ideamans/alogorithm-spinner" defer><\/script>\n<alogorithm-spinner size="32"${diff}></alogorithm-spinner>`
 }
 document.getElementById('reset').onclick = () => {
   for (const f of FIELDS) { document.getElementById('f-' + f[0]).value = DEF[f[0]]; state[f[0]] = DEF[f[0]] }
@@ -121,13 +121,13 @@ document.getElementById('reset').onclick = () => {
 }
 document.getElementById('pause').onclick = (e) => {
   const on = e.target.textContent === '一時停止'
-  for (const el of document.querySelectorAll('facet-blob')) on ? el.setAttribute('paused', '') : el.removeAttribute('paused')
+  for (const el of document.querySelectorAll('alogorithm-spinner')) on ? el.setAttribute('paused', '') : el.removeAttribute('paused')
   e.target.textContent = on ? '再開' : '一時停止'
 }
 const seeds = document.getElementById('seeds')
 for (const s of ['ai','loading','thinking','idea','lightfile','ranklet4','sitespeed','notes','blog','20261212','hello','kiosk']) {
   const fig = document.createElement('figure')
-  fig.innerHTML = `<facet-blob size="72" seed="${s}"></facet-blob>${s}`
+  fig.innerHTML = `<alogorithm-spinner size="72" seed="${s}"></alogorithm-spinner>${s}`
   fig.onclick = () => { document.getElementById('f-seed').value = s; state.seed = s; apply() }
   seeds.appendChild(fig)
 }
