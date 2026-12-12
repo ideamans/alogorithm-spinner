@@ -45,7 +45,7 @@ describe('createModel', () => {
         }
       }
       expect(flipped).toBe(0)
-    })
+    }, 60_000) // CI では1件 8 秒ほどかかる
   }
 })
 
